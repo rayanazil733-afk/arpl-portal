@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>f
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>بوابة الإدارة العليا — إدارة قسم 2/6 (A.R.P.L)</title>
@@ -1353,5 +1353,11 @@ syncReportToSheet({
         renderPublicRoster();
         syncSessionUI();
     </script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const inv = document.getElementById('investigationModal');
+  if (inv) inv.classList.add('hidden');
+});
+</script>
 </body>
 </html>
