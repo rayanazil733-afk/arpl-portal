@@ -1352,6 +1352,19 @@ syncReportToSheet({
 
         renderPublicRoster();
         syncSessionUI();
+
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAKvTnYKMKMu6MHCxP4gBPwIyeyfuDmjm0cII_84NWaCDQrILGyn9MvoF9kmXahExlew/exec";
+
+        function sendAdminAuditLog(payload) {
+        
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith("حط_هنا")) return;
+  fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ type: "ADMIN_ACTION", ...payload })
+  }).catch(() => {});
+}
     </script>
 <script>
 window.addEventListener('DOMContentLoaded', () => {
