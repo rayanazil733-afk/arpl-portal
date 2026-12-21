@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<head>f
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>بوابة الإدارة العليا — إدارة قسم 2/6 (A.R.P.L)</title>
@@ -727,7 +727,16 @@
                 showToast('تعذر حفظ البيانات محلياً');
             }
         }
+const PORTAL_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzytjCzMp2oPo74dUad-cD1p9pihrX3eSRteE7KdTQ0PaLLNXzBGSn-_KU72Z7no8YZ5Q/exec';
 
+function syncReportToSheet(payload) {
+  fetch(PORTAL_SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).catch(() => {});
+}
         function getPerms() {
             return (session.role && ROLE_META[session.role]) ? ROLE_META[session.role].perms : {
                 canPromote: false, canDemote: false, canReprimand: false,
@@ -1001,7 +1010,15 @@
             state.complaints.unshift(item);
             persistState();
             AudioFX.stamp();
-
+syncReportToSheet({
+  id: id,
+  sender: senderName,
+  accused: accusedParty,
+  type: requestType,
+  details: details,
+  status: 'قيد التحقيق',
+  createdAt: item.createdAt
+});
             document.getElementById('complaintForm').reset();
             document.getElementById('receiptTrackingCode').textContent = id;
             document.getElementById('complaintReceiptBox').classList.remove('hidden');
