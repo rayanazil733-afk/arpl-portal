@@ -1268,7 +1268,15 @@ syncReportToSheet({
                 state.lastDecree = `🚨 بلاغ إداري — إدارة قسم 2/6 (A.R.P.L) 🚨\n${member.dismissed ? 'فصل فوري ونهائي' : 'إعادة إدماج'} لـ ${member.name} (${member.role}) بأمر الإدارة العليا (ريان).`;
             }
 
-            persistState();
+           syncReportToSheet({
+  type: "ADMIN_ACTION",
+  action: String(action || "").toUpperCase(),
+  actorRole: (typeof session !== "undefined" && session && session.role) ? session.role : "",
+  target: member.name || memberId,
+  oldRank: (typeof prev !== "undefined") ? prev : "",
+  newRank: member.role || "",
+  reason: member.status || ""
+}); persistState();
             AudioFX.stamp();
             renderCommandViews();
             showToast('تم تنفيذ الإجراء وتحديث البلاغ');
