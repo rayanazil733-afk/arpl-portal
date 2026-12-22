@@ -715,7 +715,7 @@ async function syncReportToSheet(payload) {
 
   
 
-        function getPerms() 
+        function getPerms() {
             return (session.role && ROLE_META[session.role]) ? ROLE_META[session.role].perms : {
                 canPromote: false, canDemote: false, canReprimand: false,
                 canFire: false, canManageCodes: false, canAddHelper: false,
