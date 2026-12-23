@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة إدارة قسم 2/6 — A.R.P.L</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            royal: {
+              950: '#040814',
+              900: '#070d1f',
+              800: '#0d1836',
+              700: '#142552',
+              600: '#1d3573',
+            },
+            gold: {
+              300: '#f8e396',
+              400: '#ecc94b',
+              500: '#d4af37',
+              600: '#b38e1d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #040814;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.1) 0%, transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(29, 53, 115, 0.28) 0%, transparent 50%);
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070d1f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b38e1d;
+      border-radius: 9999px;
+    }
+
+    .glass-card {
+      background: linear-gradient(155deg, rgba(13, 24, 54, 0.94), rgba(7, 13, 31, 0.97));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.26);
+    }
+
+    .gold-glow {
+      box-shadow: 0 12px 35px -10px rgba(212, 175, 55, 0.24);
+    }
+
+    @keyframes pulseGoldBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.35); }
+      50% { box-shadow: 0 0 18px 2px rgba(212, 175, 55, 0.5); }
+    }
+    .live-banner-pulse {
+      animation: pulseGoldBorder 3s infinite;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-royal-950">
+
+  <!-- Custom Notification Toast Container (Never uses alert()) -->
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Live Public Announcement & Promotion Ticker (Visible to ALL visitors in real time) -->
+  <div id="live-ticker-bar" class="bg-gradient-to-l from-royal-950 via-royal-800 to-royal-950 border-b border-gold-500/45 px-4 py-2.5 relative">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 text-center sm:text-right">
+        <span class="inline-flex items-center gap-1.5 bg-gold-500 text-royal-950 px-2.5 py-0.5 rounded-full font-black text-[11px] shrink-0">
+          <i class="fa-solid fa-bullhorn"></i> إشعار عام
+        </span>
+        <p id="live-ticker-text" class="text-slate-100 font-bold">
+          جارٍ تحميل آخر القرارات والترقيات في قسم 2/6...
+        </p>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="sync-status-pill" class="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+          <span id="sync-status-label">مزامنة حية نشطة</span>
+        </span>
+        <button onclick="switchMainTab('announcements')" class="text-gold-400 hover:text-gold-300 underline text-xs font-bold">
+          سجل البلاغات
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="sticky top-0 z-40 bg-royal-950/92 backdrop-blur-md border-b border-gold-500/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Royal Insignia & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 p-0.5 shadow-lg shadow-gold-500/25 shrink-0">
+          <div class="w-full h-full bg-royal-900 rounded-[14px] flex flex-col items-center justify-center">
+            <i class="fa-solid fa-crown text-gold-400 text-sm"></i>
+            <span class="text-[10px] font-black tracking-wider text-gold-300">A.R.P.L</span>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-black text-white tracking-tight">بوابة إدارة قسم <span class="text-gold-400">2/6</span> — A.R.P.L</h1>
+          </div>
+          <p class="text-xs text-gold-300/85 font-medium">النظام الداخلي والقيادة الميدانية • لا قرار بلا مسطرة، ولا توبيخ بلا دليل</p>
+        </div>
+      </div>
+
+      <!-- Command Status & Quick High Command Trigger -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden lg:flex items-center gap-2.5 bg-royal-900/90 border border-gold-500/25 px-3.5 py-2 rounded-xl text-xs">
+          <span class="text-slate-400">القيادة العليا:</span>
+          <span class="text-gold-400 font-black">ريان</span>
+          <span class="text-slate-600">|</span>
+          <span class="text-slate-400">Responsable:</span>
+          <span id="header-responsable-display" class="text-gold-300 font-black">طاعي مصعب</span>
+          <span class="text-slate-600">|</span>
+          <span class="text-emerald-300 font-bold"><i class="fa-regular fa-clock ml-1"></i><span id="header-cycle-days">15</span> يوم</span>
+        </div>
+
+        <button onclick="switchMainTab('high-command')" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all bg-royal-800 hover:bg-royal-700 text-gold-300 border border-gold-500/45 shadow">
+          <i id="header-lock-icon" class="fa-solid fa-lock text-gold-400"></i>
+          <span>جهة الرتب العليا</span>
+          <span id="header-inbox-badge" class="bg-gold-500 text-royal-950 font-black text-[11px] px-2 py-0.2 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary 6-Tab Navigation -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 pb-3 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-2 min-w-max">
+        <button data-tab="promotion" onclick="switchMainTab('promotion')" class="main-nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          <i class="fa-solid fa-angles-up"></i>
+          <span>1. طلب ترقية</span>
+        </button>
+
+        <button data-tab="complaint" onclick="switchMainTab('complaint')" class="main-nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          <i class="fa-solid fa-scale-balanced"></i>
+          <span>2. تقديم شكوى</span>
+        </button>
+
+        <button data-tab="high-command" onclick="switchMainTab('high-command')" class="main-nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span id="nav-hc-label">3. جهة الرتب العليا</span>
+        </button>
+
+        <button data-tab="announcements" onclick="switchMainTab('announcements')" class="main-nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          <i class="fa-solid fa-scroll"></i>
+          <span>4. البلاغات والتقارير</span>
+        </button>
+
+        <button data-tab="hierarchy" onclick="switchMainTab('hierarchy')" class="main-nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          <i class="fa-solid fa-sitemap"></i>
+          <span>5. التسلسل الهرمي</span>
+        </button>
+
+        <button data-tab="add-member" onclick="switchMainTab('add-member')" class="main-nav-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>6. إضافة شخص جديد</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: طلب ترقية (PROMOTION REQUEST)                                -->
+    <!-- =================================================================== -->
+    <section id="tab-promotion" class="tab-section space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 gold-glow">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gold-500/20 pb-5 mb-6">
+          <div>
+            <span class="text-xs font-bold text-gold-400">الجهة الأولى • المسار الإداري</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mt-1 flex items-center gap-2.5">
+              <i class="fa-solid fa-angles-up text-gold-400"></i>
+              تقديم طلب ترقية رسمي
+            </h2>
+            <p class="text-sm text-slate-300 mt-1">يُرسل الطلب مباشرة إلى صندوق الرتب العليا المشترك (<strong class="text-gold-300">ريان</strong> &amp; <strong class="text-gold-300">Responsable</strong>) مع مزامنة فورية.</p>
+          </div>
+          <div class="bg-royal-900/95 border border-gold-500/30 rounded-2xl p-3.5 text-xs text-slate-300 max-w-xs">
+            <p class="font-bold text-gold-300 mb-1"><i class="fa-solid fa-bullhorn ml-1"></i> إشعار عام تلقائي:</p>
+            عند قبول الترقية من طرف القيادة العليا أو الـ Responsable، يُنشر إعلان تهنئة عام لجميع أعضاء القسم.
+          </div>
+        </div>
+
+        <form onsubmit="submitPromotionRequest(event)" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-bold text-gold-300 mb-2">اسم مقدم الطلب *</label>
+            <select id="promo-applicant-select" required class="w-full bg-royal-900 border border-gold-500/35 focus:border-gold-400 rounded-xl px-4 py-3 text-white text-sm outline-none">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gold-300 mb-2">الرتبة الحالية *</label>
+            <input type="text" id="promo-current-rank" readonly class="w-full bg-royal-950/80 border border-slate-700 rounded-xl px-4 py-3 text-slate-300 text-sm cursor-not-allowed" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gold-300 mb-2">الرتبة المطلوبة *</label>
+            <select id="promo-requested-rank" required class="w-full bg-royal-900 border border-gold-500/35 focus:border-gold-400 rounded-xl px-4 py-3 text-white text-sm outline-none">
+              <option value="Moderator / نائب إداري">Moderator / نائب إداري</option>
+              <option value="Senior Moderator / الإدارة">Senior Moderator / الإدارة</option>
+              <option value="Lead Modertour">Lead Modertour</option>
+              <option value="Responsable">Responsable</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gold-300 mb-2">سجل الالتزام والتقارير (اختياري)</label>
+            <input type="text" id="promo-proof" placeholder="مثال: إرسال جميع التقارير اليومية بدون أي غياب" class="w-full bg-royal-900 border border-gold-500/35 focus:border-gold-400 rounded-xl px-4 py-3 text-white text-sm outline-none" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-sm font-bold text-gold-300 mb-2">مبررات الترقية والإنجازات الميدانية *</label>
+            <textarea id="promo-justification" rows="4" required placeholder="اشرح أسباب استحقاقك للترقية ومساهماتك في انضباط قسم 2/6..." class="w-full bg-royal-900 border border-gold-500/35 focus:border-gold-400 rounded-xl px-4 py-3 text-white text-sm outline-none"></textarea>
+          </div>
+
+          <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-2">
+            <span class="text-xs text-slate-400"><i class="fa-solid fa-cloud-arrow-up text-gold-400 ml-1"></i> يُحفظ الطلب فوراً في صندوق القيادة العليا برقم تتبع رسمي.</span>
+            <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-royal-950 font-black text-sm shadow-lg shadow-gold-500/25 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              إرسال طلب الترقية
+            </button>
+          </div>
+        </form>
+
+        <!-- Tracking Code Receipt + WhatsApp Forward Buttons -->
+        <div id="promo-receipt-box" class="hidden mt-6 bg-royal-950/95 border-2 border-gold-500 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-emerald-400 font-bold text-sm flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-lg"></i> تم إرسال طلب الترقية بنجاح إلى صندوق القيادة!
+            </span>
+            <span id="promo-code-badge" class="bg-gold-500 text-royal-950 font-black px-3 py-1 rounded-lg text-xs">PRM-2026-000</span>
+          </div>
+          <p id="promo-receipt-summary" class="text-xs sm:text-sm text-slate-300"></p>
+          <div class="flex flex-wrap gap-3">
+            <a id="promo-wa-rayan" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+              <i class="fa-brands fa-whatsapp text-base"></i> إشعار واتساب لـ ريان (القيادة العليا)
+            </a>
+            <a id="promo-wa-resp" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition">
+              <i class="fa-brands fa-whatsapp text-base"></i> إشعار واتساب لـ Responsable
+            </a>
+            <button onclick="copyElementText('promo-code-badge')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-royal-800 hover:bg-royal-700 text-gold-300 border border-gold-500/30 text-xs font-bold">
+              <i class="fa-regular fa-copy"></i> نسخ الكود
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: تقديم شكوى (SUBMIT COMPLAINT - MANDATORY EVIDENCE LAW)       -->
+    <!-- =================================================================== -->
+    <section id="tab-complaint" class="tab-section hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 gold-glow">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gold-500/20 pb-5 mb-6">
+          <div>
+            <span class="text-xs font-bold text-gold-400">الجهة الثانية • الضبط والعدالة</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mt-1 flex items-center gap-2.5">
+              <i class="fa-solid fa-scale-balanced text-gold-400"></i>
+              تقديم شكوى موثقة بدليل
+            </h2>
+            <p class="text-sm text-slate-300 mt-1">تصل الشكوى مباشرة إلى صندوق <strong class="text-gold-300">ريان (Adminastour Principal)</strong> و <strong class="text-gold-300">طاعي مصعب (Responsable)</strong>.</p>
+          </div>
+          <div class="bg-red-950/55 border border-red-500/45 rounded-2xl p-3.5 text-xs text-red-200 max-w-sm">
+            <p class="font-bold text-red-300 mb-1"><i class="fa-solid fa-gavel ml-1"></i> قانون A.R.P.L الصارم:</p>
+            لا تُقبل أي شكوى بدون إرفاق دليل واضح (صورة/سكرين، تسجيل صوتي/أوديو، أو إثبات مباشر).
+          </div>
+        </div>
+
+        <form onsubmit="submitComplaintForm(event)" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-bold text-gold-300 mb-2">اسم المشتكي *</label>
+            <input type="text" id="comp-sender" required placeholder="اكتب اسمك الكامل..." class="w-full bg-royal-900 border border-gold-500/35 focus:border-gold-400 rounded-xl px-4 py-3 text-white text-sm outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gold-300 mb-2">اسم المشتكى به *</label>
+            <input type="text" id="comp-accused" required placeholder="اسم العضو أو المسؤول المعني..." class="w-full bg-royal-900 border border-gold-500/35 focus:border-gold-400 rounded-xl px-4 py-3 text-white text-sm outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gold-300 mb-2">نوع الدليل المرفق (إلزامي) *</label>
+            <select id="comp-evidence-type" required class="w-full bg-royal-900 border border-gold-500/35 focus:border-gold-400 rounded-xl px-4 py-3 text-white text-sm outline-none">
+              <option value="صورة / سكرين شوت">📸 صورة / سكرين شوت</option>
+              <option value="تسجيل صوتي / أوديو">🎙️ تسجيل صوتي / أوديو</option>
+              <option value="إثبات مباشر / محادثة موثقة">🎥 إثبات مباشر / محادثة موثقة</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gold-300 mb-2">رابط أو وصف الدليل المرفق (إلزامي) *</label>
+            <input type="text" id="comp-evidence-text" required placeholder="مثال: سكرين المحادثة بتاريخ اليوم الساعة 14:20..." class="w-full bg-royal-900 border border-gold-500/35 focus:border-gold-400 rounded-xl px-4 py-3 text-white text-sm outline-none" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-sm font-bold text-gold-300 mb-2">إرفاق ملف الدليل (صورة سكرين أو ملف أوديو) *</label>
+            <input type="file" id="comp-file-upload" accept="image/*,audio/*" onchange="handleComplaintFileSelect(event)" class="w-full bg-royal-900/75 border border-dashed border-gold-500/45 rounded-xl px-4 py-3 text-xs text-slate-300 file:ml-3 file:py-1.5 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-royal-950 hover:file:bg-gold-400 cursor-pointer" />
+            <div id="comp-file-preview" class="hidden mt-3 p-3 bg-royal-950 rounded-xl border border-gold-500/25 text-xs text-gold-300"></div>
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-sm font-bold text-gold-300 mb-2">شرح الواقعة بالتفصيل *</label>
+            <textarea id="comp-details" rows="4" required placeholder="اذكر تفاصيل المخالفة والتوقيت بدقة..." class="w-full bg-royal-900 border border-gold-500/35 focus:border-gold-400 rounded-xl px-4 py-3 text-white text-sm outline-none"></textarea>
+          </div>
+
+          <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-2">
+            <span class="text-xs text-slate-400"><i class="fa-solid fa-shield-check text-gold-400 ml-1"></i> تصل الشكوى فوراً إلى صندوق ريان وصندوق طاعي مصعب.</span>
+            <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-royal-950 font-black text-sm shadow-lg shadow-gold-500/25 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i>
+              رفع الشكوى وتوليد كود التتبع
+            </button>
+          </div>
+        </form>
+
+        <!-- Complaint Tracking Receipt -->
+        <div id="comp-receipt-box" class="hidden mt-6 bg-royal-950/95 border-2 border-gold-500 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-emerald-400 font-bold text-sm flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-lg"></i> تم تسجيل الشكوى ووصولها لصندوق الرتب العليا!
+            </span>
+            <span id="comp-code-badge" class="bg-gold-500 text-royal-950 font-black px-3 py-1 rounded-lg text-xs">CMP-2026-000</span>
+          </div>
+          <p id="comp-receipt-summary" class="text-xs sm:text-sm text-slate-300"></p>
+          <div class="flex flex-wrap gap-3">
+            <a id="comp-wa-rayan" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+              <i class="fa-brands fa-whatsapp text-base"></i> إرسال مباشر لـ ريان
+            </a>
+            <a id="comp-wa-resp" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition">
+              <i class="fa-brands fa-whatsapp text-base"></i> إرسال مباشر لـ Responsable
+            </a>
+            <button onclick="copyElementText('comp-code-badge')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-royal-800 hover:bg-royal-700 text-gold-300 border border-gold-500/30 text-xs font-bold">
+              <i class="fa-regular fa-copy"></i> نسخ كود الشكوى
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: جهة الرتب العليا (HIGH COMMAND PORTAL - DUAL PASSCODE GATE)  -->
+    <!-- =================================================================== -->
+    <section id="tab-high-command" class="tab-section hidden space-y-6">
+
+      <!-- DUAL PASSCODE GATE SCREEN -->
+      <div id="hc-gate-screen" class="max-w-lg mx-auto glass-card rounded-3xl p-7 sm:p-9 text-center gold-glow my-4">
+        <div class="w-16 h-16 rounded-2xl bg-gold-500/15 border border-gold-500/45 flex items-center justify-center mx-auto mb-4 text-gold-400 text-2xl">
+          <i class="fa-solid fa-key"></i>
+        </div>
+        <span class="text-xs font-bold text-gold-400 uppercase">الجهة الثالثة • بوابة القيادة العليا</span>
+        <h2 class="text-2xl font-black text-white mt-1">الدخول المزدوج للرتب العليا</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+          اختر صفة الدخول وأدخل الكود السري الخاص بك. لكل رتبة صلاحياتها المحددة وفق النظام الداخلي لقسم 2/6.
+        </p>
+
+        <form onsubmit="handleDualPasscodeLogin(event)" class="mt-6 space-y-4 text-right">
+          <div>
+            <label class="block text-xs font-bold text-gold-300 mb-1.5">صفة الدخول الإداري:</label>
+            <select id="hc-role-selector" class="w-full bg-royal-900 border border-gold-500/35 rounded-xl px-4 py-3 text-sm text-white font-bold outline-none">
+              <option value="PRINCIPAL">👑 القيادة العليا — ريان (Adminastour Principal)</option>
+              <option value="RESPONSABLE">🛡️ الـ Responsable الحالي (طاعي مصعب / المُعيّن)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gold-300 mb-1.5">الرمز السري للدخول:</label>
+            <input type="password" id="hc-passcode-input" required placeholder="••••" class="w-full text-center tracking-[0.4em] font-black text-xl bg-royal-950 border border-gold-500/45 focus:border-gold-400 rounded-xl px-4 py-3 text-gold-300 outline-none" />
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-royal-950 font-black text-sm shadow-lg transition">
+            <i class="fa-solid fa-unlock-keyhole ml-1"></i> فتح لوحة القيادة
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-slate-800 text-center text-[11px] text-slate-400">
+          <i class="fa-solid fa-shield-halved text-gold-400 ml-1"></i>
+          الدخول مقتصر على حاملي الرموز السرية المعتمدة من القيادة العليا فقط.
+        </div>
+      </div>
+
+      <!-- UNLOCKED HIGH COMMAND DASHBOARD -->
+      <div id="hc-unlocked-dashboard" class="hidden space-y-6">
+        <!-- Session Status Header -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 text-xs font-bold">
+                <i class="fa-solid fa-circle-check ml-1"></i> متصل الآن
+              </span>
+              <span id="hc-session-title" class="text-xs sm:text-sm font-black text-gold-400"></span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-1">غرفة القيادة والقرارات — قسم 2/6 (A.R.P.L)</h2>
+            <p id="hc-session-perms-note" class="text-xs text-slate-300 mt-0.5"></p>
+          </div>
+
+          <button onclick="lockHighCommandSession()" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-red-950/80 hover:bg-red-900 text-red-200 border border-red-500/40 text-xs font-bold transition">
+            <i class="fa-solid fa-lock ml-1"></i> قفل الخروج
+          </button>
+        </div>
+
+        <!-- High Command Internal Sub-Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button data-subtab="inbox" onclick="switchHcSubTab('inbox')" class="hc-sub-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+            <i class="fa-solid fa-inbox ml-1"></i> أ) صندوق الشكاوى وطلبات الترقية
+          </button>
+
+          <button data-subtab="members-actions" onclick="switchHcSubTab('members-actions')" class="hc-sub-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+            <i class="fa-solid fa-users-gear ml-1"></i> ب) إدارة الأعضاء والقرارات
+          </button>
+
+          <button data-subtab="meeting-room" onclick="switchHcSubTab('meeting-room')" class="hc-sub-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+            <i class="fa-solid fa-handshake ml-1"></i> ج) غرفة اجتماعات القيادة (ريان &amp; Responsable)
+          </button>
+
+          <button id="subtab-btn-rotation" data-subtab="rotation" onclick="switchHcSubTab('rotation')" class="hc-sub-btn principal-only-el px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+            <i class="fa-solid fa-rotate ml-1"></i> د) تدوير الـ Responsable (15 يوم)
+          </button>
+
+          <button id="subtab-btn-passcodes" data-subtab="passcodes" onclick="switchHcSubTab('passcodes')" class="hc-sub-btn principal-only-el px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+            <i class="fa-solid fa-key ml-1"></i> هـ) إدارة الأكواد (حصري لريان)
+          </button>
+        </div>
+
+        <!-- SUB-TAB A: صندوق الشكاوى وطلبات الترقية -->
+        <div id="hc-sub-inbox" class="hc-sub-panel grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Incoming Complaints -->
+          <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-gold-500/20 pb-3">
+              <h3 class="text-lg font-black text-white flex items-center gap-2">
+                <i class="fa-solid fa-scale-balanced text-gold-400"></i> صندوق الشكاوى الواردة
+              </h3>
+              <span id="hc-comp-total" class="bg-red-500/20 text-red-300 border border-red-500/35 px-2.5 py-0.5 rounded-full text-xs font-bold">0</span>
+            </div>
+            <div id="hc-complaints-feed" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Incoming Promotion Requests -->
+          <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-gold-500/20 pb-3">
+              <h3 class="text-lg font-black text-white flex items-center gap-2">
+                <i class="fa-solid fa-angles-up text-gold-400"></i> صندوق طلبات الترقية
+              </h3>
+              <span id="hc-promo-total" class="bg-gold-500/20 text-gold-300 border border-gold-500/35 px-2.5 py-0.5 rounded-full text-xs font-bold">0</span>
+            </div>
+            <div id="hc-promotions-feed" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB B: إدارة الأعضاء والقرارات (ترقية، إنزال، توبيخ بدليل، فصل حصري، إضافة عضو) -->
+        <div id="hc-sub-members-actions" class="hc-sub-panel hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <!-- 1. ترقية عضو (Promote -> Broadcasts Publicly to Everyone) -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border border-emerald-500/30 space-y-4">
+              <h3 class="text-lg font-black text-emerald-300 flex items-center gap-2">
+                <i class="fa-solid fa-angles-up"></i> 1. ترقية عضو (تظهر للجميع فوراً)
+              </h3>
+              <form onsubmit="executeMemberPromotion(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">اختر العضو:</label>
+                  <select id="act-promote-member" required class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">الرتبة الجديدة:</label>
+                  <select id="act-promote-rank" required class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                    <option value="Moderator / نائب إداري">Moderator / نائب إداري</option>
+                    <option value="Senior Moderator / الإدارة">Senior Moderator / الإدارة</option>
+                    <option value="Lead Modertour">Lead Modertour</option>
+                    <option value="Responsable">Responsable</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">سبب الترقية:</label>
+                  <input type="text" id="act-promote-reason" required placeholder="مثال: تفانٍ وانضباط في المهام اليومية" class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm transition">
+                  <i class="fa-solid fa-bullhorn ml-1"></i> اعتماد الترقية ونشر التهنئة للجميع
+                </button>
+              </form>
+            </div>
+
+            <!-- 2. إنزال رتبة (Demote) -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border border-amber-500/30 space-y-4">
+              <h3 class="text-lg font-black text-amber-300 flex items-center gap-2">
+                <i class="fa-solid fa-angles-down"></i> 2. إنزال رتبة عضو
+              </h3>
+              <form onsubmit="executeMemberDemotion(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">اختر العضو:</label>
+                  <select id="act-demote-member" required class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">الرتبة الأدنى الجديدة:</label>
+                  <select id="act-demote-rank" required class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                    <option value="Helper (تحت المراقبة)">Helper (تحت المراقبة)</option>
+                    <option value="Moderator / نائب إداري">Moderator / نائب إداري</option>
+                    <option value="Senior Moderator / الإدارة">Senior Moderator / الإدارة</option>
+                    <option value="Lead Modertour">Lead Modertour</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">سبب إنزال الرتبة (إلزامي):</label>
+                  <input type="text" id="act-demote-reason" required placeholder="اذكر السبب الإداري الموثق..." class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-black text-xs sm:text-sm transition">
+                  <i class="fa-solid fa-arrow-down-wide-short ml-1"></i> تنفيذ إنزال الرتبة وتحديث الهرم
+                </button>
+              </form>
+            </div>
+
+            <!-- 3. توبيخ (Reprimand - Mandatory Evidence Enforced) -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border border-orange-500/35 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-orange-300 flex items-center gap-2">
+                  <i class="fa-solid fa-triangle-exclamation"></i> 3. توجيه توبيخ رسمي
+                </h3>
+                <span class="text-[11px] bg-orange-500/20 text-orange-200 border border-orange-500/40 px-2 py-0.5 rounded-full font-bold">الدليل إلزامي</span>
+              </div>
+              <form onsubmit="executeMemberReprimand(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">العضو المعني بالتوبيخ:</label>
+                  <select id="act-rep-member" required class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">نوع الدليل المرفق *</label>
+                    <select id="act-rep-evidence-type" required class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3 py-2.5 text-xs text-white outline-none">
+                      <option value="📸 صورة / سكرين">📸 صورة / سكرين</option>
+                      <option value="🎙️ تسجيل صوتي / أوديو">🎙️ تسجيل صوتي / أوديو</option>
+                      <option value="📋 سجل غياب التقارير">📋 سجل غياب التقارير</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">إثبات / وصف الدليل *</label>
+                    <input type="text" id="act-rep-evidence-proof" required placeholder="رابط أو وصف السكرين/الأوديو" class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3 py-2.5 text-xs text-white outline-none" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">ملف الدليل (صورة أو أوديو):</label>
+                  <input type="file" id="act-rep-file" accept="image/*,audio/*" class="w-full bg-royal-950/70 border border-dashed border-orange-500/40 rounded-xl px-3 py-2 text-xs text-slate-300 file:ml-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-bold file:bg-orange-500 file:text-royal-950" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">نص التوبيخ والسبب *</label>
+                  <input type="text" id="act-rep-reason" required placeholder="مثال: عدم إرسال التقرير اليومي المحدد" class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-black text-xs sm:text-sm transition">
+                  <i class="fa-solid fa-file-circle-exclamation ml-1"></i> تسجيل التوبيخ الموثق بالدليل
+                </button>
+              </form>
+            </div>
+
+            <!-- 4. فصل عضو (Dismiss - EXCLUSIVE TO PRINCIPAL RAYAN) -->
+            <div id="act-dismiss-card" class="principal-only-el glass-card rounded-3xl p-5 sm:p-6 border-2 border-red-500/45 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-black text-red-400 flex items-center gap-2">
+                  <i class="fa-solid fa-user-xmark"></i> 4. فصل عضو نهائياً
+                </h3>
+                <span class="text-[11px] bg-red-500/20 text-red-200 border border-red-500/40 px-2.5 py-0.5 rounded-full font-bold">حصري للقيادة العليا (ريان)</span>
+              </div>
+              <p class="text-xs text-slate-300">يُحذف العضو المفصول فوراً من التسلسل الهرمي لقسم 2/6 مع توثيق قرار الفصل.</p>
+              <form onsubmit="executeMemberDismissal(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">اختر العضو المراد فصله:</label>
+                  <select id="act-dismiss-member" required class="w-full bg-royal-900 border border-red-500/35 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">سبب الفصل النهائي *</label>
+                  <input type="text" id="act-dismiss-reason" required placeholder="اذكر السبب القانوني للفصل..." class="w-full bg-royal-900 border border-red-500/35 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-xs sm:text-sm transition">
+                  <i class="fa-solid fa-ban ml-1"></i> تنفيذ قرار الفصل وإزالة العضو من الهرم
+                </button>
+              </form>
+            </div>
+
+            <!-- 5. إضافة عضو جديد مباشرة داخل الرتب العليا -->
+            <div class="lg:col-span-2 glass-card rounded-3xl p-5 sm:p-6 border border-gold-500/35 space-y-4">
+              <h3 class="text-lg font-black text-gold-300 flex items-center gap-2">
+                <i class="fa-solid fa-user-plus text-gold-400"></i> 5. إضافة عضو جديد مباشرة إلى التسلسل الهرمي
+              </h3>
+              <form onsubmit="executeQuickAddFromHc(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <input type="text" id="hc-add-name" required placeholder="اسم العضو الجديد" class="bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+                <select id="hc-add-rank" required class="bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                  <option value="Moderator / نائب إداري">Moderator / نائب إداري</option>
+                  <option value="Senior Moderator / الإدارة">Senior Moderator / الإدارة</option>
+                  <option value="Lead Modertour">Lead Modertour</option>
+                  <option value="Helper">Helper</option>
+                </select>
+                <input type="text" id="hc-add-role" placeholder="المهمة الإدارية" class="bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+                <button type="submit" class="py-2.5 px-4 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 font-black text-sm hover:opacity-95 transition">
+                  <i class="fa-solid fa-plus ml-1"></i> إدراج فوري في الهرم
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB C: غرفة اجتماعات القيادة (ريان & Responsable) -->
+        <div id="hc-sub-meeting-room" class="hc-sub-panel hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Schedule & Agenda Form -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+              <h3 class="text-lg font-black text-gold-300 flex items-center gap-2">
+                <i class="fa-solid fa-calendar-check text-gold-400"></i> جدولة اجتماع / نقطة نقاش
+              </h3>
+              <p class="text-xs text-slate-300">مساحة مغلقة للتنسيق المباشر بين <strong class="text-gold-400">ريان</strong> والـ <strong class="text-gold-300">Responsable</strong> (مثل اجتماعات فترة الاستراحة).</p>
+
+              <form onsubmit="postMeetingItem(event)" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">نوع الإدراج:</label>
+                  <select id="meet-type" class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                    <option value="📅 موعد اجتماع (فترة استراحة)">📅 موعد اجتماع (فترة استراحة)</option>
+                    <option value="📌 نقطة نقاش / جدول أعمال">📌 نقطة نقاش / جدول أعمال</option>
+                    <option value="✅ قرار متفق عليه">✅ قرار متفق عليه</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">التوقيت / الفترة:</label>
+                  <input type="text" id="meet-time" required placeholder="مثال: اليوم في فترة الاستراحة 10:30" class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">الموضوع / الرسالة:</label>
+                  <textarea id="meet-message" rows="3" required placeholder="اكتب محاور الاجتماع أو ملاحظتك للطرف الآخر..." class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 font-black text-sm transition">
+                  <i class="fa-solid fa-paper-plane ml-1"></i> إرسال إلى غرفة الاجتماعات
+                </button>
+              </form>
+            </div>
+
+            <!-- Live Meeting Log & Notes -->
+            <div class="lg:col-span-2 glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-gold-500/20 pb-3">
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                  <i class="fa-solid fa-comments text-gold-400"></i> محاضر ومراسلات غرفة القيادة
+                </h3>
+                <span class="text-xs text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-bold">خاص بريان والـ Responsable</span>
+              </div>
+              <div id="meeting-room-feed" class="space-y-3 max-h-[480px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB D: تدوير الـ Responsable كل 15 يوم (EXCLUSIVE TO RAYAN) -->
+        <div id="hc-sub-rotation" class="hc-sub-panel hidden principal-only-el space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 border border-gold-500/40 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gold-500/20 pb-5">
+              <div>
+                <span class="text-xs font-bold text-gold-400">صلاحية حصرية للقيادة العليا (ريان)</span>
+                <h3 class="text-2xl font-black text-white mt-1 flex items-center gap-2">
+                  <i class="fa-solid fa-rotate text-gold-400"></i> نظام تدوير منصب Responsable (كل 15 يوماً)
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">متابعة المدة المتبقية للـ Responsable الحالي وتعيين المسؤول الجديد مع تحديث الهرم تلقائياً.</p>
+              </div>
+              <div class="bg-royal-950 border border-gold-500/40 rounded-2xl px-5 py-3 text-center">
+                <span class="block text-[11px] text-slate-400">المسؤول الحالي</span>
+                <span id="rot-current-resp-name" class="text-lg font-black text-gold-400">طاعي مصعب</span>
+              </div>
+            </div>
+
+            <!-- 15-Day Live Countdown Cards -->
+            <div class="grid grid-cols-3 gap-4 max-w-xl mx-auto text-center">
+              <div class="bg-royal-950/90 border border-gold-500/30 rounded-2xl p-4">
+                <span id="rot-days-left" class="block text-3xl sm:text-4xl font-black text-gold-400">15</span>
+                <span class="text-xs text-slate-300 font-bold mt-1 block">يوم متبقي</span>
+              </div>
+              <div class="bg-royal-950/90 border border-gold-500/30 rounded-2xl p-4">
+                <span id="rot-hours-left" class="block text-3xl sm:text-4xl font-black text-white">00</span>
+                <span class="text-xs text-slate-300 font-bold mt-1 block">ساعة</span>
+              </div>
+              <div class="bg-royal-950/90 border border-gold-500/30 rounded-2xl p-4">
+                <span id="rot-mins-left" class="block text-3xl sm:text-4xl font-black text-slate-300">00</span>
+                <span class="text-xs text-slate-300 font-bold mt-1 block">دقيقة</span>
+              </div>
+            </div>
+
+            <!-- Assign New Responsable Form -->
+            <form onsubmit="rotateResponsableNow(event)" class="max-w-2xl mx-auto bg-royal-950/80 border border-gold-500/25 rounded-2xl p-5 space-y-4">
+              <h4 class="text-base font-black text-gold-300">تعيين Responsable جديد وبدء دورة 15 يوماً جديدة:</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">اختر المسؤول الجديد:</label>
+                  <select id="rot-new-resp-select" required class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1">رتبة المسؤول السابق بعد التدوير:</label>
+                  <select id="rot-prev-resp-newrank" class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                    <option value="Lead Modertour">Lead Modertour</option>
+                    <option value="Senior Moderator / الإدارة">Senior Moderator / الإدارة</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 font-black text-xs sm:text-sm transition">
+                  <i class="fa-solid fa-crown ml-1"></i> اعتماد التدوير وتحديث الهرم فوراً
+                </button>
+                <button type="button" onclick="reset15DayTimerOnly()" class="px-4 py-3 rounded-xl bg-royal-800 hover:bg-royal-700 text-gold-300 border border-gold-500/30 text-xs font-bold">
+                  <i class="fa-solid fa-clock-rotate-left ml-1"></i> تجديد عدّاد 15 يوم لنفس المسؤول
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- SUB-TAB E: إدارة الأكواد (EXCLUSIVE TO RAYAN) -->
+        <div id="hc-sub-passcodes" class="hc-sub-panel hidden principal-only-el">
+          <div class="max-w-2xl mx-auto glass-card rounded-3xl p-6 sm:p-8 border border-gold-500/45 space-y-6">
+            <div>
+              <span class="text-xs font-bold text-gold-400">الأمان والتحكم الحصري</span>
+              <h3 class="text-2xl font-black text-white mt-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-gold-400"></i> إدارة أكواد الدخول للرتب العليا
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">يمكنك بصفتك <strong class="text-gold-400">Adminastour Principal (ريان)</strong> تغيير كودك الشخصي وكود دخول الـ Responsable في أي وقت (خاصة عند كل تدوير كل 15 يوماً).</p>
+            </div>
+
+            <form onsubmit="saveUpdatedPasscodes(event)" class="space-y-4">
+              <div class="bg-royal-950/90 border border-gold-500/30 rounded-2xl p-4 space-y-2">
+                <label class="block text-sm font-black text-gold-400">1. كود القيادة العليا الخاص بك (ريان):</label>
+                <div class="relative">
+                  <input type="password" id="set-principal-pin" required minlength="4" class="w-full bg-royal-900 border border-gold-500/35 rounded-xl px-4 py-2.5 pl-11 text-white font-mono text-base outline-none" />
+                  <button type="button" onclick="togglePasscodeFieldVisibility('set-principal-pin', 'eye-principal-pin')" class="absolute left-3 top-1/2 -translate-y-1/2 text-gold-400 hover:text-gold-300 p-1" aria-label="إظهار أو إخفاء الكود">
+                    <i id="eye-principal-pin" class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="bg-royal-950/90 border border-gold-500/30 rounded-2xl p-4 space-y-2">
+                <label class="block text-sm font-black text-gold-300">2. كود دخول الـ Responsable الحالي:</label>
+                <div class="relative">
+                  <input type="password" id="set-resp-pin" required minlength="4" class="w-full bg-royal-900 border border-gold-500/35 rounded-xl px-4 py-2.5 pl-11 text-white font-mono text-base outline-none" />
+                  <button type="button" onclick="togglePasscodeFieldVisibility('set-resp-pin', 'eye-resp-pin')" class="absolute left-3 top-1/2 -translate-y-1/2 text-gold-400 hover:text-gold-300 p-1" aria-label="إظهار أو إخفاء الكود">
+                    <i id="eye-resp-pin" class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+                <p class="text-[11px] text-slate-400">غيّر هذا الكود فور تعيين Responsable جديد كل 15 يوماً لضمان عدم دخول المسؤول السابق.</p>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 font-black text-sm shadow-lg transition">
+                <i class="fa-solid fa-floppy-disk ml-1"></i> حفظ وتفعيل الأكواد الجديدة فوراً
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: البلاغات والتقارير (ANNOUNCEMENTS, LAWS & REPORTS)           -->
+    <!-- =================================================================== -->
+    <section id="tab-announcements" class="tab-section hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Main Official Feed -->
+        <div class="lg:col-span-2 glass-card rounded-3xl p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gold-500/20 pb-4">
+            <div>
+              <span class="text-xs font-bold text-gold-400">الجهة الرابعة • السجل الرسمي</span>
+              <h2 class="text-2xl font-black text-white mt-0.5 flex items-center gap-2">
+                <i class="fa-solid fa-scroll text-gold-400"></i> البلاغات والقرارات والتقارير اليومية
+              </h2>
+            </div>
+            <span class="text-xs bg-gold-500/15 text-gold-300 border border-gold-500/30 px-3 py-1 rounded-full font-bold">مباشر للجميع</span>
+          </div>
+
+          <div id="official-announcements-list" class="space-y-4"></div>
+        </div>
+
+        <!-- Right Sidebar: Publish Report + Active Laws -->
+        <div class="space-y-6">
+          <div class="glass-card rounded-3xl p-6 space-y-4">
+            <h3 class="text-lg font-black text-white flex items-center gap-2">
+              <i class="fa-solid fa-file-signature text-gold-400"></i> نشر بلاغ أو تقرير يومي
+            </h3>
+            <form onsubmit="publishNewReportOrBulletin(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-gold-300 mb-1">التصنيف:</label>
+                <select id="rep-pub-type" class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                  <option value="📋 تقرير يومي">📋 تقرير يومي</option>
+                  <option value="📢 بلاغ إداري">📢 بلاغ إداري</option>
+                  <option value="⚖️ تذكير قانوني">⚖️ تذكير قانوني</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gold-300 mb-1">الاسم والرتبة *</label>
+                <input type="text" id="rep-pub-author" required placeholder="مثال: عتمان فرقاني — Lead Modertour" class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gold-300 mb-1">العنوان *</label>
+                <input type="text" id="rep-pub-title" required placeholder="عنوان التقرير أو البلاغ" class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gold-300 mb-1">المحتوى *</label>
+                <textarea id="rep-pub-body" rows="4" required placeholder="اكتب تفاصيل التقرير أو البلاغ..." class="w-full bg-royal-900 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 font-black text-sm transition">
+                <i class="fa-solid fa-paper-plane ml-1"></i> نشر في السجل الرسمي
+              </button>
+            </form>
+          </div>
+
+          <!-- Active A.R.P.L Laws Card -->
+          <div class="glass-card rounded-3xl p-5 border border-gold-500/35 space-y-3">
+            <h4 class="text-sm font-black text-gold-400 flex items-center gap-2">
+              <i class="fa-solid fa-gavel"></i> القوانين المُلزمة في قسم 2/6
+            </h4>
+            <ul class="text-xs text-slate-300 space-y-2.5 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <span class="text-gold-400 font-black">1.</span>
+                <span><strong>منع الفصل الانفرادي:</strong> قرار الفصل بيد القيادة العليا (ريان) حصراً.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gold-400 font-black">2.</span>
+                <span><strong>شرط الدليل للتوبيخ:</strong> يُمنع تنزيل أي توبيخ أو قبول شكوى بدون سكرين أو أوديو.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gold-400 font-black">3.</span>
+                <span><strong>التقارير اليومية:</strong> عدم إرسال التقارير عقوبته <strong>توبيخ</strong> وليس فصلاً.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-gold-400 font-black">4.</span>
+                <span><strong>تدوير Responsable:</strong> يُجدد أو يُبدل المسؤول كل 15 يوماً بقرار القيادة العليا.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: التسلسل الهرمي (LIVE HIERARCHY PYRAMID)                      -->
+    <!-- =================================================================== -->
+    <section id="tab-hierarchy" class="tab-section hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 gold-glow">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gold-500/20 pb-5 mb-8">
+          <div>
+            <span class="text-xs font-bold text-gold-400">الجهة الخامسة • الهيكل التنظيمي الحي</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mt-1 flex items-center gap-2.5">
+              <i class="fa-solid fa-sitemap text-gold-400"></i> التسلسل الهرمي لإدارة قسم 2/6 (A.R.P.L)
+            </h2>
+            <p class="text-sm text-slate-300 mt-1">يتحدث تلقائياً وفورياً عند إضافة عضو، ترقيته، إنزال رتبته، فصله، أو تدوير الـ Responsable.</p>
+          </div>
+          <button onclick="switchMainTab('add-member')" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 border border-gold-500/40 text-xs font-bold transition">
+            <i class="fa-solid fa-user-plus ml-1"></i> إضافة شخص جديد
+          </button>
+        </div>
+
+        <div id="hierarchy-pyramid-container" class="space-y-7"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 6: إضافة شخص جديد (ADD NEW MEMBER DIRECTLY TO HIERARCHY)        -->
+    <!-- =================================================================== -->
+    <section id="tab-add-member" class="tab-section hidden space-y-6">
+      <div class="max-w-3xl mx-auto glass-card rounded-3xl p-6 sm:p-8 gold-glow">
+        <div class="border-b border-gold-500/20 pb-5 mb-6">
+          <span class="text-xs font-bold text-gold-400">الجهة السادسة • التوسع الإداري</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1 flex items-center gap-2.5">
+            <i class="fa-solid fa-user-plus text-gold-400"></i> إضافة شخص جديد إلى طاقم قسم 2/6
+          </h2>
+          <p class="text-sm text-slate-300 mt-1">بمجرد إضافة العضو هنا، يدخل مباشرة إلى <strong class="text-gold-300">التسلسل الهرمي</strong> وقوائم البوابة في جميع الأجهزة.</p>
+        </div>
+
+        <form onsubmit="submitQuickNewMember(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-bold text-gold-300 mb-2">الاسم الكامل للعضو الجديد *</label>
+            <input type="text" id="quick-member-name" required placeholder="مثال: أمين الإدريسي" class="w-full bg-royal-900 border border-gold-500/35 focus:border-gold-400 rounded-xl px-4 py-3 text-white text-sm outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gold-300 mb-2">الرتبة الممنوحة *</label>
+            <select id="quick-member-rank" required class="w-full bg-royal-900 border border-gold-500/35 focus:border-gold-400 rounded-xl px-4 py-3 text-white text-sm outline-none">
+              <option value="Moderator / نائب إداري">Moderator / نائب إداري</option>
+              <option value="Senior Moderator / الإدارة">Senior Moderator / الإدارة</option>
+              <option value="Lead Modertour">Lead Modertour</option>
+              <option value="Helper">Helper</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gold-300 mb-2">تاريخ الانضمام *</label>
+            <input type="date" id="quick-member-date" required class="w-full bg-royal-900 border border-gold-500/35 focus:border-gold-400 rounded-xl px-4 py-3 text-white text-sm outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gold-300 mb-2">المهمة / الملاحظة الإدارية</label>
+            <input type="text" id="quick-member-role" placeholder="مثال: متابعة الانضباط والتقارير اليومية" class="w-full bg-royal-900 border border-gold-500/35 focus:border-gold-400 rounded-xl px-4 py-3 text-white text-sm outline-none" />
+          </div>
+
+          <div class="sm:col-span-2 pt-2">
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-royal-950 font-black text-sm shadow-lg shadow-gold-500/25 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-user-check"></i> اعتماد وإضافة العضو مباشرة للتسلسل الهرمي
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gold-500/20 bg-royal-950/90 py-5 mt-12 text-center text-xs text-slate-400 px-4">
+    <p class="font-black text-gold-400">إدارة قسم 2/6 — A.R.P.L 🛡️⚖️</p>
+    <p class="mt-1">القيادة العليا: ريان (Adminastour Principal) • لا قرار بلا مسطرة، ولا توبيخ بلا دليل</p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FIREBASE REALTIME SYNC + COMPLETE APPLICATION LOGIC                   -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // Storage Keys & Cloud Endpoint
+    const LOCAL_STATE_KEY = 'arpl_2_6_unified_state_v3';
+    const FIREBASE_DB_URL = 'https://arpl-portal-2-6-default-rtdb.firebaseio.com';
+    const CLOUD_NODE_PATH = 'arpl_portal_v3';
+
+    let dbRef = null;
+    let isCloudConnected = false;
+
+    // Default Initial Roster & State for Class 2/6 A.R.P.L
+    function getDefaultState() {
+      const nowMs = Date.now();
+      const fifteenDaysMs = 15 * 24 * 60 * 60 * 1000;
+      return {
+        passcodes: {
+          principal: '2026',
+          responsable: '1515'
+        },
+        rotation: {
+          cycleStartMs: nowMs,
+          cycleEndMs: nowMs + fifteenDaysMs
+        },
+        members: [
+          { id: 'm-rayan', name: 'ريان', rank: 'Adminastour Principal', role: 'القيادة العليا والمصادقة النهائية', joined: '2026-01-01', tier: 1, reprimands: 0 },
+          { id: 'm-moussaab', name: 'طاعي مصعب', rank: 'Responsable', role: 'المسؤول الإداري الأول بعد التبرئة وإرجاع المنصب', joined: '2026-02-10', tier: 2, reprimands: 0 },
+          { id: 'm-farkani', name: 'عتمان فرقاني', rank: 'Lead Modertour', role: 'الإشراف الميداني والتنسيق الإداري', joined: '2026-03-05', tier: 3, reprimands: 0 },
+          { id: 'm-chibou', name: 'نور الدين شيبو', rank: 'Senior Moderator / الإدارة', role: 'متابعة الانضباط والتقارير اليومية', joined: '2026-04-12', tier: 4, reprimands: 0 },
+          { id: 'm-saad', name: 'منور سعد', rank: 'Moderator / نائب إداري', role: 'المتابعة التنظيمية للقسم', joined: '2026-04-15', tier: 4, reprimands: 0 }
+        ],
+        complaints: [
+          {
+            id: 'CMP-2026-101',
+            sender: 'نور الدين شيبو',
+            accused: 'عضو مخالف بالقسم',
+            evidenceType: '📸 صورة / سكرين شوت',
+            evidenceText: 'سكرين شوت يوثق عدم الالتزام بتعليمات التنسيق أثناء الحصة',
+            details: 'تم رصد مخالفة تنظيمية موثقة بالسكرين، ونرفعها للقيادة العليا والـ Responsable لاتخاذ المتعين.',
+            status: 'قيد المراجعة',
+            date: '2026-12-23'
+          }
+        ],
+        promotions: [
+          {
+            id: 'PRM-2026-201',
+            memberId: 'm-saad',
+            memberName: 'منور سعد',
+            currentRank: 'Moderator / نائب إداري',
+            requestedRank: 'Senior Moderator / الإدارة',
+            proof: 'إرسال جميع التقارير اليومية بدون غياب',
+            justification: 'الالتزام التام بالقوانين الجديدة والمساهمة في ضبط النظام داخل قسم 2/6.',
+            status: 'قيد المراجعة',
+            date: '2026-12-23'
+          }
+        ],
+        announcements: [
+          {
+            id: 'ANN-101',
+            type: '🎉 إعلان ترقية وتبرئة رسمي',
+            author: 'ريان — Adminastour Principal',
+            title: 'قرار تبرئة وإرجاع طاعي مصعب إلى منصب Responsable',
+            body: 'بعد استكمال التحقيق والتأكد من المعطيات، تقرر تبرئة طاعي مصعب وإرجاعه رسمياً إلى منصب Responsable، وعودة عتمان فرقاني إلى منصب Lead Modertour مع خالص الشكر على جهوده خلال فترة نيابته.',
+            date: '2026-12-23',
+            isHighlight: true
+          },
+          {
+            id: 'ANN-102',
+            type: '⚖️ مادة قانونية إلزامية',
+            author: 'ريان — Adminastour Principal',
+            title: 'منع الفصل الانفرادي وشرط الدليل للتوبيخ',
+            body: 'يُمنع منعاً باتاً على أي Responsable إصدار قرار فصل انفرادي دون مصادقة القيادة العليا، ويُشترط إرفاق دليل واضح (سكرين أو أوديو) لتنزيل أي توبيخ. عدم إرسال التقارير عقوبته توبيخ وليس فصلاً.',
+            date: '2026-12-22',
+            isHighlight: false
+          }
+        ],
+        meetings: [
+          {
+            id: 'MTG-1',
+            sender: 'ريان — Adminastour Principal',
+            type: '📅 موعد اجتماع (فترة استراحة)',
+            time: 'اليوم في فترة الاستراحة',
+            message: 'مراجعة الالتزام بالقوانين الجديدة وضبط صيغة التقارير اليومية والهوية المعتمدة A.R.P.L.',
+            date: '2026-12-23'
+          }
+        ]
+      };
+    }
+
+    // Global State
+    let appState = getDefaultState();
+    let currentSessionRole = null; // null | 'PRINCIPAL' | 'RESPONSABLE'
+    let pendingComplaintAttachment = '';
+
+    // Initialize Firebase Realtime Database with automatic local fallback
+    function initSyncEngine() {
+      // 1. Load local state immediately for zero-latency boot
+      try {
+        const cached = localStorage.getItem(LOCAL_STATE_KEY);
+        if (cached) {
+          appState = { ...getDefaultState(), ...JSON.parse(cached) };
+        }
+      } catch (err) {
+        console.warn('Local cache read fallback:', err);
+      }
+
+      // 2. Connect to Firebase Realtime Database for live cross-device synchronization
+      try {
+        const firebaseApp = initializeApp({ databaseURL: FIREBASE_DB_URL });
+        const database = getDatabase(firebaseApp);
+        dbRef = ref(database, CLOUD_NODE_PATH);
+
+        onValue(dbRef, (snapshot) => {
+          isCloudConnected = true;
+          updateSyncIndicator(true);
+          const remoteVal = snapshot.val();
+          if (remoteVal && typeof remoteVal === 'object') {
+            appState = {
+              ...getDefaultState(),
+              ...remoteVal,
+              members: remoteVal.members || getDefaultState().members,
+              complaints: remoteVal.complaints || [],
+              promotions: remoteVal.promotions || [],
+              announcements: remoteVal.announcements || getDefaultState().announcements,
+              meetings: remoteVal.meetings || getDefaultState().meetings,
+              passcodes: remoteVal.passcodes || getDefaultState().passcodes,
+              rotation: remoteVal.rotation || getDefaultState().rotation
+            };
+            localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(appState));
+            renderEntirePortal();
+          } else {
+            // Seed initial state to cloud if empty
+            persistState();
+          }
+        }, (error) => {
+          console.warn('Cloud listener offline mode:', error);
+          isCloudConnected = false;
+          updateSyncIndicator(false);
+        });
+      } catch (err) {
+        console.warn('Firebase init fallback to local:', err);
+        updateSyncIndicator(false);
+      }
+    }
+
+    function updateSyncIndicator(online) {
+      const label = document.getElementById('sync-status-label');
+      if (!label) return;
+      label.textContent = online ? 'مزامنة سحابية حية' : 'وضع محلي سريع';
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Local save error:', e);
+      }
+      if (dbRef) {
+        set(dbRef, appState).catch((err) => console.warn('Cloud write deferred:', err));
+      }
+      renderEntirePortal();
+    }
+
+    // Window Load Bootstrap
+    window.addEventListener('DOMContentLoaded', () => {
+      initSyncEngine();
+      const dateInput = document.getElementById('quick-member-date');
+      if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
+
+      renderEntirePortal();
+      switchMainTab('promotion');
+
+      // Update 15-day countdown timer every 30 seconds
+      setInterval(updateRotationCountdownUI, 30000);
+    });
+
+    // =========================================================================
+    // NAVIGATION & RENDERING ORCHESTRATOR
+    // =========================================================================
+    window.switchMainTab = function (tabName) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      const activeSec = document.getElementById('tab-' + tabName);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.main-nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('bg-gradient-to-l', 'from-gold-500', 'to-gold-400', 'text-royal-950', 'shadow-md');
+          btn.classList.remove('bg-royal-800/85', 'text-slate-300', 'hover:bg-royal-700');
+        } else {
+          btn.classList.remove('bg-gradient-to-l', 'from-gold-500', 'to-gold-400', 'text-royal-950', 'shadow-md');
+          btn.classList.add('bg-royal-800/85', 'text-slate-300', 'hover:bg-royal-700');
+        }
+      });
+    };
+
+    window.switchHcSubTab = function (subName) {
+      document.querySelectorAll('.hc-sub-panel').forEach(panel => panel.classList.add('hidden'));
+      const targetPanel = document.getElementById('hc-sub-' + subName);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+
+      document.querySelectorAll('.hc-sub-btn').forEach(btn => {
+        if (btn.dataset.subtab === subName) {
+          btn.classList.add('bg-gold-500', 'text-royal-950', 'shadow');
+          btn.classList.remove('bg-royal-800', 'text-gold-300', 'border', 'border-gold-500/30');
+        } else {
+          btn.classList.remove('bg-gold-500', 'text-royal-950', 'shadow');
+          btn.classList.add('bg-royal-800', 'text-gold-300', 'border', 'border-gold-500/30');
+        }
+      });
+    };
+
+    function renderEntirePortal() {
+      renderTopTickerAndHeader();
+      populateAllMemberSelectors();
+      renderHierarchyPyramid();
+      renderAnnouncementsList();
+      renderHighCommandLists();
+      renderMeetingRoomFeed();
+      updateRotationCountdownUI();
+    }
+
+    function renderTopTickerAndHeader() {
+      const respMember = appState.members.find(m => m.rank === 'Responsable');
+      const headerResp = document.getElementById('header-responsable-display');
+      const rotResp = document.getElementById('rot-current-resp-name');
+      if (headerResp) headerResp.textContent = respMember ? respMember.name : 'غير معيّن';
+      if (rotResp) rotResp.textContent = respMember ? respMember.name : 'غير معيّن';
+
+      const pendingCount =
+        appState.complaints.filter(c => c.status === 'قيد المراجعة').length +
+        appState.promotions.filter(p => p.status === 'قيد المراجعة').length;
+      const badge = document.getElementById('header-inbox-badge');
+      if (badge) badge.textContent = pendingCount;
+
+      const tickerText = document.getElementById('live-ticker-text');
+      const latestAnn = appState.announcements[0];
+      if (tickerText && latestAnn) {
+        tickerText.innerHTML = `<span class="text-gold-300">${latestAnn.title}</span> <span class="text-slate-400 font-normal">(${latestAnn.date})</span>`;
+      }
+    }
+
+    function populateAllMemberSelectors() {
+      const allOptions = appState.members
+        .map(m => `<option value="${m.id}">${m.name} — (${m.rank})</option>`)
+        .join('');
+
+      const nonPrincipalOptions = appState.members
+        .filter(m => m.rank !== 'Adminastour Principal')
+        .map(m => `<option value="${m.id}">${m.name} — (${m.rank})</option>`)
+        .join('');
+
+      const promoSelect = document.getElementById('promo-applicant-select');
+      if (promoSelect) {
+        const prev = promoSelect.value;
+        promoSelect.innerHTML = nonPrincipalOptions;
+        if (prev && [...promoSelect.options].some(o => o.value === prev)) promoSelect.value = prev;
+        promoSelect.onchange = syncApplicantRankField;
+        syncApplicantRankField();
+      }
+
+      ['act-promote-member', 'act-demote-member', 'act-rep-member', 'act-dismiss-member', 'rot-new-resp-select'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          const prev = el.value;
+          el.innerHTML = id === 'act-rep-member' ? allOptions : nonPrincipalOptions;
+          if (prev && [...el.options].some(o => o.value === prev)) el.value = prev;
+        }
+      });
+    }
+
+    function syncApplicantRankField() {
+      const sel = document.getElementById('promo-applicant-select');
+      const inp = document.getElementById('promo-current-rank');
+      if (!sel || !inp) return;
+      const m = appState.members.find(x => x.id === sel.value);
+      inp.value = m ? m.rank : '';
+    }
+
+    // =========================================================================
+    // TAB 1: PROMOTION REQUEST SUBMISSION
+    // =========================================================================
+    window.submitPromotionRequest = function (e) {
+      e.preventDefault();
+      const memberId = document.getElementById('promo-applicant-select').value;
+      const member = appState.members.find(m => m.id === memberId);
+      const requestedRank = document.getElementById('promo-requested-rank').value;
+      const proof = document.getElementById('promo-proof').value.trim() || 'التزام عام بالمهام';
+      const justification = document.getElementById('promo-justification').value.trim();
+      if (!member) return;
+
+      const code = 'PRM-2026-' + Math.floor(100 + Math.random() * 900);
+      const today = new Date().toISOString().split('T')[0];
+
+      appState.promotions.unshift({
+        id: code,
+        memberId: member.id,
+        memberName: member.name,
+        currentRank: member.rank,
+        requestedRank,
+        proof,
+        justification,
+        status: 'قيد المراجعة',
+        date: today
+      });
+
+      persistState();
+
+      const respMember = appState.members.find(m => m.rank === 'Responsable');
+      const respName = respMember ? respMember.name : 'Responsable';
+
+      document.getElementById('promo-code-badge').textContent = code;
+      document.getElementById('promo-receipt-summary').innerHTML =
+        `المتقدم: <strong class="text-white">${member.name}</strong> | من <strong>${member.rank}</strong> إلى <strong class="text-gold-400">${requestedRank}</strong>.<br>وصل الطلب الآن إلى صندوق <strong>ريان</strong> و <strong>${respName}</strong>.`;
+
+      const waMsg = encodeURIComponent(
+        `📢 *طلب ترقية رسمي — قسم 2/6 (A.R.P.L)*\n` +
+        `🔖 كود الطلب: *${code}*\n` +
+        `👤 العضو: *${member.name}*\n` +
+        `🎖️ الرتبة الحالية: ${member.rank}\n` +
+        `⬆️ الرتبة المطلوبة: *${requestedRank}*\n` +
+        `📝 المبررات: ${justification}`
+      );
+      document.getElementById('promo-wa-rayan').href = `https://wa.me/?text=${waMsg}`;
+      document.getElementById('promo-wa-resp').href = `https://wa.me/?text=${waMsg}`;
+      document.getElementById('promo-receipt-box').classList.remove('hidden');
+
+      e.target.reset();
+      syncApplicantRankField();
+      showToast(`تم إرسال طلب الترقية (${code}) بنجاح!`, 'success');
+    };
+
+    // =========================================================================
+    // TAB 2: COMPLAINT SUBMISSION (ENFORCING MANDATORY EVIDENCE)
+    // =========================================================================
+    window.handleComplaintFileSelect = function (e) {
+      const file = e.target.files[0];
+      const preview = document.getElementById('comp-file-preview');
+      if (!file) {
+        pendingComplaintAttachment = '';
+        preview.classList.add('hidden');
+        return;
+      }
+      pendingComplaintAttachment = `${file.name} (${Math.round(file.size / 1024)} KB)`;
+      preview.innerHTML = `<i class="fa-solid fa-paperclip ml-1"></i> تم إرفاق الدليل: <strong>${pendingComplaintAttachment}</strong>`;
+      preview.classList.remove('hidden');
+    };
+
+    window.submitComplaintForm = function (e) {
+      e.preventDefault();
+      const sender = document.getElementById('comp-sender').value.trim();
+      const accused = document.getElementById('comp-accused').value.trim();
+      const evidenceType = document.getElementById('comp-evidence-type').value;
+      const evidenceText = document.getElementById('comp-evidence-text').value.trim();
+      const details = document.getElementById('comp-details').value.trim();
+
+      if (!evidenceText && !pendingComplaintAttachment) {
+        showToast('مرفوض: قانون A.R.P.L يشترط إرفاق دليل واضح مع أي شكوى!', 'error');
+        return;
+      }
+
+      const code = 'CMP-2026-' + Math.floor(100 + Math.random() * 900);
+      const today = new Date().toISOString().split('T')[0];
+      const combinedEvidence = pendingComplaintAttachment
+        ? `${evidenceText} [ملف مرفق: ${pendingComplaintAttachment}]`
+        : evidenceText;
+
+      appState.complaints.unshift({
+        id: code,
+        sender,
+        accused,
+        evidenceType,
+        evidenceText: combinedEvidence,
+        details,
+        status: 'قيد المراجعة',
+        date: today
+      });
+
+      persistState();
+
+      const respMember = appState.members.find(m => m.rank === 'Responsable');
+      const respName = respMember ? respMember.name : 'Responsable';
+
+      document.getElementById('comp-code-badge').textContent = code;
+      document.getElementById('comp-receipt-summary').innerHTML =
+        `المشتكي: <strong class="text-white">${sender}</strong> ضد <strong class="text-red-300">${accused}</strong>.<br>` +
+        `الدليل (${evidenceType}): <strong class="text-gold-400">${combinedEvidence}</strong>.<br>` +
+        `تم إيداع الشكوى في صندوق <strong>ريان</strong> و <strong>${respName}</strong>.`;
+
+      const waMsg = encodeURIComponent(
+        `🚨 *شكوى موثقة بدليل — قسم 2/6 (A.R.P.L)*\n` +
+        `🔖 كود الشكوى: *${code}*\n` +
+        `👤 المشتكي: *${sender}*\n` +
+        `⚠️ المشتكى به: *${accused}*\n` +
+        `📎 الدليل (${evidenceType}): ${combinedEvidence}\n` +
+        `📝 التفاصيل: ${details}`
+      );
+      document.getElementById('comp-wa-rayan').href = `https://wa.me/?text=${waMsg}`;
+      document.getElementById('comp-wa-resp').href = `https://wa.me/?text=${waMsg}`;
+      document.getElementById('comp-receipt-box').classList.remove('hidden');
+
+      e.target.reset();
+      pendingComplaintAttachment = '';
+      document.getElementById('comp-file-preview').classList.add('hidden');
+      showToast(`تم رفع الشكوى (${code}) ووصولها لصندوق الرتب العليا!`, 'success');
+    };
+
+    // =========================================================================
+    // TAB 3: HIGH COMMAND DUAL PASSCODE GATE & ROLE PERMISSIONS
+    // =========================================================================
+    window.handleDualPasscodeLogin = function (e) {
+      e.preventDefault();
+      const roleChoice = document.getElementById('hc-role-selector').value;
+      const enteredCode = document.getElementById('hc-passcode-input').value.trim();
+
+      if (roleChoice === 'PRINCIPAL' && enteredCode === appState.passcodes.principal) {
+        currentSessionRole = 'PRINCIPAL';
+      } else if (roleChoice === 'RESPONSABLE' && enteredCode === appState.passcodes.responsable) {
+        currentSessionRole = 'RESPONSABLE';
+      } else {
+        showToast('الكود السري غير صحيح لهذه الرتبة!', 'error');
+        return;
+      }
+
+      document.getElementById('hc-passcode-input').value = '';
+      document.getElementById('hc-gate-screen').classList.add('hidden');
+      document.getElementById('hc-unlocked-dashboard').classList.remove('hidden');
+      document.getElementById('header-lock-icon').className = 'fa-solid fa-lock-open text-emerald-400';
+
+      const respMember = appState.members.find(m => m.rank === 'Responsable');
+      const respName = respMember ? respMember.name : 'Responsable';
+
+      if (currentSessionRole === 'PRINCIPAL') {
+        document.getElementById('hc-session-title').textContent = '👑 ريان — Adminastour Principal (صلاحيات كاملة)';
+        document.getElementById('hc-session-perms-note').textContent = 'تملك كافة الصلاحيات: الترقية، الإنزال، التوبيخ، الفصل النهائي، تدوير الـ Responsable كل 15 يوماً، وتعديل الأكواد.';
+        document.querySelectorAll('.principal-only-el').forEach(el => el.classList.remove('hidden'));
+        document.getElementById('set-principal-pin').value = appState.passcodes.principal;
+        document.getElementById('set-resp-pin').value = appState.passcodes.responsable;
+      } else {
+        document.getElementById('hc-session-title').textContent = `🛡️ ${respName} — Responsable (صلاحيات المتابعة والتنسيق)`;
+        document.getElementById('hc-session-perms-note').textContent = 'متاح لك: مراجعة الشكاوى وطلبات الترقية، الترقية (تظهر للجميع)، التوبيخ بدليل، وغرفة الاجتماعات. الفصل وتغيير الأكواد محصور للقيادة العليا.';
+        document.querySelectorAll('.principal-only-el').forEach(el => el.classList.add('hidden'));
+      }
+
+      switchHcSubTab('inbox');
+      showToast('تم فتح لوحة القيادة العليا بنجاح!', 'success');
+    };
+
+    window.lockHighCommandSession = function () {
+      currentSessionRole = null;
+      document.getElementById('hc-unlocked-dashboard').classList.add('hidden');
+      document.getElementById('hc-gate-screen').classList.remove('hidden');
+      document.getElementById('header-lock-icon').className = 'fa-solid fa-lock text-gold-400';
+      showToast('تم قفل بوابة الرتب العليا.', 'info');
+    };
+
+    function renderHighCommandLists() {
+      // Complaints Feed
+      const compFeed = document.getElementById('hc-complaints-feed');
+      const compTotal = document.getElementById('hc-comp-total');
+      if (compTotal) compTotal.textContent = appState.complaints.length;
+
+      if (compFeed) {
+        compFeed.innerHTML = appState.complaints.length === 0
+          ? `<p class="text-xs text-slate-400 text-center py-6">لا توجد شكاوى مسجلة حالياً.</p>`
+          : appState.complaints.map(c => {
+              const badgeColor =
+                c.status === 'مقبولة' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35' :
+                c.status === 'مرفوضة' ? 'bg-red-500/20 text-red-300 border-red-500/35' :
+                'bg-amber-500/20 text-amber-300 border-amber-500/35';
+
+              return `
+                <div class="bg-royal-950/90 border border-gold-500/25 rounded-2xl p-4 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-black text-gold-400">${c.id}</span>
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full border font-bold ${badgeColor}">${c.status}</span>
+                  </div>
+                  <p class="text-xs text-slate-200">من: <strong>${c.sender}</strong> | ضد: <strong class="text-red-300">${c.accused}</strong></p>
+                  <div class="bg-royal-900 rounded-xl p-2.5 text-xs text-gold-300 border border-gold-500/15">
+                    <strong>الدليل (${c.evidenceType}):</strong> ${c.evidenceText}
+                  </div>
+                  <p class="text-xs text-slate-300 leading-relaxed">${c.details}</p>
+                  <div class="flex items-center justify-between pt-2 border-t border-slate-800 text-[11px]">
+                    <span class="text-slate-500">${c.date}</span>
+                    <div class="flex gap-1.5">
+                      <button onclick="setComplaintStatus('${c.id}', 'مقبولة')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">قبول</button>
+                      <button onclick="setComplaintStatus('${c.id}', 'مرفوضة')" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold">رفض</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+      }
+
+      // Promotions Feed
+      const promoFeed = document.getElementById('hc-promotions-feed');
+      const promoTotal = document.getElementById('hc-promo-total');
+      if (promoTotal) promoTotal.textContent = appState.promotions.length;
+
+      if (promoFeed) {
+        promoFeed.innerHTML = appState.promotions.length === 0
+          ? `<p class="text-xs text-slate-400 text-center py-6">لا توجد طلبات ترقية واردة حالياً.</p>`
+          : appState.promotions.map(p => {
+              const badgeColor =
+                p.status === 'مقبول' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35' :
+                p.status === 'مرفوض' ? 'bg-red-500/20 text-red-300 border-red-500/35' :
+                'bg-gold-500/20 text-gold-300 border-gold-500/35';
+
+              return `
+                <div class="bg-royal-950/90 border border-gold-500/25 rounded-2xl p-4 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-black text-gold-400">${p.id}</span>
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full border font-bold ${badgeColor}">${p.status}</span>
+                  </div>
+                  <p class="text-xs text-slate-200">العضو: <strong>${p.memberName}</strong> (${p.currentRank} ⬅️ <strong class="text-gold-400">${p.requestedRank}</strong>)</p>
+                  <p class="text-xs text-slate-300">${p.justification}</p>
+                  <div class="flex items-center justify-between pt-2 border-t border-slate-800 text-[11px]">
+                    <span class="text-slate-500">${p.date}</span>
+                    ${p.status === 'قيد المراجعة' ? `
+                      <div class="flex gap-1.5">
+                        <button onclick="approvePromotionFromInbox('${p.id}')" class="px-3 py-1 rounded-lg bg-gradient-to-l from-gold-500 to-gold-400 text-royal-950 font-black">قبول ونشر للجميع</button>
+                        <button onclick="rejectPromotionFromInbox('${p.id}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-red-900 text-slate-300 font-bold">رفض</button>
+                      </div>
+                    ` : `<span class="text-emerald-400 font-bold">تم البت في الطلب</span>`}
+                  </div>
+                </div>
+              `;
+            }).join('');
+      }
+    }
+
+    window.setComplaintStatus = function (id, newStatus) {
+      const item = appState.complaints.find(c => c.id === id);
+      if (!item) return;
+      item.status = newStatus;
+      persistState();
+      showToast(`تم تحديث حالة الشكوى ${id} إلى (${newStatus})`, 'info');
+    };
+
+    window.approvePromotionFromInbox = function (id) {
+      const req = appState.promotions.find(p => p.id === id);
+      if (!req) return;
+      req.status = 'مقبول';
+      applyMemberPromotion(req.memberId, req.requestedRank, req.justification);
+    };
+
+    window.rejectPromotionFromInbox = function (id) {
+      const req = appState.promotions.find(p => p.id === id);
+      if (!req) return;
+      req.status = 'مرفوض';
+      persistState();
+      showToast(`تم رفض طلب الترقية ${id}.`, 'info');
+    };
+
+    // =========================================================================
+    // MEMBER ACTIONS INSIDE HIGH COMMAND (PROMOTE, DEMOTE, REPRIMAND, DISMISS, ADD)
+    // =========================================================================
+    function getActorLabel() {
+      if (currentSessionRole === 'PRINCIPAL') return 'ريان — Adminastour Principal';
+      const resp = appState.members.find(m => m.rank === 'Responsable');
+      return `${resp ? resp.name : 'Responsable'} — Responsable`;
+    }
+
+    function getRankTier(rank) {
+      if (rank === 'Adminastour Principal') return 1;
+      if (rank === 'Responsable') return 2;
+      if (rank === 'Lead Modertour') return 3;
+      return 4;
+    }
+
+    function applyMemberPromotion(memberId, newRank, reason) {
+      const member = appState.members.find(m => m.id === memberId);
+      if (!member) return;
+
+      const oldRank = member.rank;
+      member.rank = newRank;
+      member.tier = getRankTier(newRank);
+      const actor = getActorLabel();
+      const today = new Date().toISOString().split('T')[0];
+
+      appState.announcements.unshift({
+        id: 'ANN-' + Date.now(),
+        type: '🎉 إعلان ترقية عام',
+        author: actor,
+        title: `🎉 ترقية رسمية: ${member.name} إلى رتبة ${newRank}`,
+        body: `بقرار صادر عن (${actor})، تمت ترقية العضو (${member.name}) من رتبة [${oldRank}] إلى رتبة [${newRank}]. السبب: ${reason}. ألف مبروك ومزيداً من التوفيق في قسم 2/6!`,
+        date: today,
+        isHighlight: true
+      });
+
+      persistState();
+      showToast(`تمت ترقية ${member.name} إلى ${newRank} ونُشر الإعلان لجميع أعضاء القسم!`, 'success');
+    }
+
+    window.executeMemberPromotion = function (e) {
+      e.preventDefault();
+      const memberId = document.getElementById('act-promote-member').value;
+      const newRank = document.getElementById('act-promote-rank').value;
+      const reason = document.getElementById('act-promote-reason').value.trim();
+      applyMemberPromotion(memberId, newRank, reason);
+      e.target.reset();
+    };
+
+    window.executeMemberDemotion = function (e) {
+      e.preventDefault();
+      const memberId = document.getElementById('act-demote-member').value;
+      const lowerRank = document.getElementById('act-demote-rank').value;
+      const reason = document.getElementById('act-demote-reason').value.trim();
+      const member = appState.members.find(m => m.id === memberId);
+      if (!member) return;
+
+      const oldRank = member.rank;
+      member.rank = lowerRank;
+      member.tier = getRankTier(lowerRank);
+      const actor = getActorLabel();
+      const today = new Date().toISOString().split('T')[0];
+
+      appState.announcements.unshift({
+        id: 'ANN-' + Date.now(),
+        type: '⬇️ قرار إنزال رتبة',
+        author: actor,
+        title: `إنزال رتبة ${member.name} إلى ${lowerRank}`,
+        body: `تقرر إنزال رتبة (${member.name}) من [${oldRank}] إلى [${lowerRank}] بقرار من (${actor}). السبب الموثق: ${reason}.`,
+        date: today,
+        isHighlight: false
+      });
+
+      persistState();
+      e.target.reset();
+      showToast(`تم إنزال رتبة ${member.name} إلى ${lowerRank}.`, 'info');
+    };
+
+    window.executeMemberReprimand = function (e) {
+      e.preventDefault();
+      const memberId = document.getElementById('act-rep-member').value;
+      const evType = document.getElementById('act-rep-evidence-type').value;
+      const evProof = document.getElementById('act-rep-evidence-proof').value.trim();
+      const fileInput = document.getElementById('act-rep-file');
+      const reason = document.getElementById('act-rep-reason').value.trim();
+
+      if (!evProof && (!fileInput.files || fileInput.files.length === 0)) {
+        showToast('ممنوع قانونياً: لا يمكن تنزيل توبيخ بدون إرفاق دليل (سكرين أو أوديو)!', 'error');
+        return;
+      }
+
+      const member = appState.members.find(m => m.id === memberId);
+      if (!member) return;
+
+      member.reprimands = (member.reprimands || 0) + 1;
+      const fileNote = fileInput.files && fileInput.files[0] ? ` + ملف: ${fileInput.files[0].name}` : '';
+      const actor = getActorLabel();
+      const today = new Date().toISOString().split('T')[0];
+
+      appState.announcements.unshift({
+        id: 'ANN-' + Date.now(),
+        type: '⚠️ توبيخ إداري موثق بدليل',
+        author: actor,
+        title: `توبيخ رسمي موجه إلى ${member.name} (إجمالي التوبيخات: ${member.reprimands})`,
+        body: `تم تسجيل توبيخ رسمي بحق (${member.name}) بسبب: ${reason}. الدليل المرفق (${evType}): ${evProof}${fileNote}.`,
+        date: today,
+        isHighlight: false
+      });
+
+      persistState();
+      e.target.reset();
+      showToast(`تم تسجيل التوبيخ الموثق بالدليل بحق ${member.name}.`, 'info');
+    };
+
+    window.executeMemberDismissal = function (e) {
+      e.preventDefault();
+      if (currentSessionRole !== 'PRINCIPAL') {
+        showToast('غير مصرح: قرار الفصل النهائي حصري للقيادة العليا (ريان) فقط!', 'error');
+        return;
+      }
+
+      const memberId = document.getElementById('act-dismiss-member').value;
+      const reason = document.getElementById('act-dismiss-reason').value.trim();
+      const idx = appState.members.findIndex(m => m.id === memberId);
+      if (idx === -1) return;
+
+      const dismissedMember = appState.members[idx];
+      appState.members.splice(idx, 1);
+
+      const today = new Date().toISOString().split('T')[0];
+      appState.announcements.unshift({
+        id: 'ANN-' + Date.now(),
+        type: '🚫 قرار فصل نهائي',
+        author: 'ريان — Adminastour Principal',
+        title: `فصل وإبعاد ${dismissedMember.name} من طاقم قسم 2/6`,
+        body: `بقرار صادر عن القيادة العليا (ريان — Adminastour Principal)، تم فصل (${dismissedMember.name}) وإزالته نهائياً من التسلسل الهرمي. السبب: ${reason}.`,
+        date: today,
+        isHighlight: false
+      });
+
+      persistState();
+      e.target.reset();
+      showToast(`تم تنفيذ قرار الفصل وحذف ${dismissedMember.name} من التسلسل الهرمي.`, 'success');
+    };
+
+    window.executeQuickAddFromHc = function (e) {
+      e.preventDefault();
+      const name = document.getElementById('hc-add-name').value.trim();
+      const rank = document.getElementById('hc-add-rank').value;
+      const role = document.getElementById('hc-add-role').value.trim() || 'عضو في طاقم قسم 2/6';
+      addMemberToHierarchy(name, rank, new Date().toISOString().split('T')[0], role);
+      e.target.reset();
+    };
+
+    function addMemberToHierarchy(name, rank, joinedDate, role) {
+      if (appState.members.some(m => m.name === name)) {
+        showToast('هذا العضو مسجل مسبقاً في التسلسل الهرمي!', 'error');
+        return false;
+      }
+
+      appState.members.push({
+        id: 'm-' + Date.now(),
+        name,
+        rank,
+        role,
+        joined: joinedDate,
+        tier: getRankTier(rank),
+        reprimands: 0
+      });
+
+      appState.announcements.unshift({
+        id: 'ANN-' + Date.now(),
+        type: '👋 انضمام عضو جديد',
+        author: 'إدارة قسم 2/6 — A.R.P.L',
+        title: `إدراج ${name} في التسلسل الهرمي برتبة ${rank}`,
+        body: `تمت إضافة (${name}) مباشرة إلى التسلسل الهرمي لإدارة قسم 2/6 برتبة [${rank}]. المهمة: ${role}.`,
+        date: joinedDate,
+        isHighlight: false
+      });
+
+      persistState();
+      showToast(`تمت إضافة ${name} (${rank}) إلى التسلسل الهرمي بنجاح!`, 'success');
+      return true;
+    }
+
+    // =========================================================================
+    // SUB-TAB C: LEADERSHIP MEETING ROOM (RAYAN & RESPONSABLE)
+    // =========================================================================
+    window.postMeetingItem = function (e) {
+      e.preventDefault();
+      const type = document.getElementById('meet-type').value;
+      const time = document.getElementById('meet-time').value.trim();
+      const message = document.getElementById('meet-message').value.trim();
+      const today = new Date().toISOString().split('T')[0];
+
+      appState.meetings.unshift({
+        id: 'MTG-' + Date.now(),
+        sender: getActorLabel(),
+        type,
+        time,
+        message,
+        date: today
+      });
+
+      persistState();
+      e.target.reset();
+      showToast('تم إرسال الملاحظة / الموعد إلى غرفة اجتماعات القيادة.', 'success');
+    };
+
+    function renderMeetingRoomFeed() {
+      const feed = document.getElementById('meeting-room-feed');
+      if (!feed) return;
+      feed.innerHTML = appState.meetings.map(m => `
+        <div class="bg-royal-950/90 border border-gold-500/25 rounded-2xl p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gold-500/15 text-gold-300 border border-gold-500/30">${m.type}</span>
+            <span class="text-xs text-emerald-300 font-bold"><i class="fa-regular fa-clock ml-1"></i>${m.time}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${m.message}</p>
+          <div class="pt-1.5 border-t border-slate-800 flex items-center justify-between text-[11px] text-gold-400 font-bold">
+            <span><i class="fa-solid fa-user-tie ml-1"></i> ${m.sender}</span>
+            <span class="text-slate-500 font-mono">${m.date}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // SUB-TAB D: 15-DAY RESPONSABLE ROTATION SYSTEM (EXCLUSIVE TO RAYAN)
+    // =========================================================================
+    function updateRotationCountdownUI() {
+      const endMs = appState.rotation?.cycleEndMs || (Date.now() + 15 * 24 * 60 * 60 * 1000);
+      const diff = Math.max(0, endMs - Date.now());
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+
+      const dEl = document.getElementById('rot-days-left');
+      const hEl = document.getElementById('rot-hours-left');
+      const mEl = document.getElementById('rot-mins-left');
+      const headerDays = document.getElementById('header-cycle-days');
+
+      if (dEl) dEl.textContent = days;
+      if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+      if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+      if (headerDays) headerDays.textContent = days;
+    }
+
+    window.rotateResponsableNow = function (e) {
+      e.preventDefault();
+      if (currentSessionRole !== 'PRINCIPAL') return;
+
+      const newRespId = document.getElementById('rot-new-resp-select').value;
+      const prevNewRank = document.getElementById('rot-prev-resp-newrank').value;
+      const newResp = appState.members.find(m => m.id === newRespId);
+      if (!newResp) return;
+
+      const currentResp = appState.members.find(m => m.rank === 'Responsable');
+      let prevNote = '';
+      if (currentResp && currentResp.id !== newResp.id) {
+        currentResp.rank = prevNewRank;
+        currentResp.tier = getRankTier(prevNewRank);
+        prevNote = ` وعودة (${currentResp.name}) إلى رتبة [${prevNewRank}] مع الشكر على مجهوداته.`;
+      }
+
+      newResp.rank = 'Responsable';
+      newResp.tier = 2;
+
+      const nowMs = Date.now();
+      appState.rotation = {
+        cycleStartMs: nowMs,
+        cycleEndMs: nowMs + 15 * 24 * 60 * 60 * 1000
+      };
+
+      const today = new Date().toISOString().split('T')[0];
+      appState.announcements.unshift({
+        id: 'ANN-' + Date.now(),
+        type: '🔄 تدوير منصب Responsable (15 يوم)',
+        author: 'ريان — Adminastour Principal',
+        title: `تعيين ${newResp.name} في منصب Responsable لدورة 15 يوماً`,
+        body: `طبقاً لنظام التدوير الدوري كل 15 يوماً في قسم 2/6 (A.R.P.L)، تقرر تعيين (${newResp.name}) في منصب Responsable لمدة 15 يوماً قادمة،${prevNote}`,
+        date: today,
+        isHighlight: true
+      });
+
+      persistState();
+      showToast(`تم تعيين ${newResp.name} كـ Responsable وبدء عدّاد 15 يوماً جديد!`, 'success');
+    };
+
+    window.reset15DayTimerOnly = function () {
+      if (currentSessionRole !== 'PRINCIPAL') return;
+      const nowMs = Date.now();
+      appState.rotation = {
+        cycleStartMs: nowMs,
+        cycleEndMs: nowMs + 15 * 24 * 60 * 60 * 1000
+      };
+      persistState();
+      showToast('تم تجديد دورة الـ 15 يوماً للمسؤول الحالي!', 'success');
+    };
+
+    // =========================================================================
+    // SUB-TAB E: PASSCODE MANAGEMENT (EXCLUSIVE TO RAYAN)
+    // =========================================================================
+    window.togglePasscodeFieldVisibility = function (inputId, iconId) {
+      const inputEl = document.getElementById(inputId);
+      const iconEl = document.getElementById(iconId);
+      if (!inputEl || !iconEl) return;
+
+      if (inputEl.type === 'password') {
+        inputEl.type = 'text';
+        iconEl.classList.remove('fa-eye');
+        iconEl.classList.add('fa-eye-slash');
+      } else {
+        inputEl.type = 'password';
+        iconEl.classList.remove('fa-eye-slash');
+        iconEl.classList.add('fa-eye');
+      }
+    };
+
+    window.saveUpdatedPasscodes = function (e) {
+      e.preventDefault();
+      if (currentSessionRole !== 'PRINCIPAL') {
+        showToast('هذه الصلاحية محصورة لريان فقط!', 'error');
+        return;
+      }
+      const pPin = document.getElementById('set-principal-pin').value.trim();
+      const rPin = document.getElementById('set-resp-pin').value.trim();
+
+      appState.passcodes.principal = pPin;
+      appState.passcodes.responsable = rPin;
+      persistState();
+      showToast('تم تحديث كود القيادة العليا وكود الـ Responsable بنجاح!', 'success');
+    };
+
+    // =========================================================================
+    // TAB 4: ANNOUNCEMENTS & REPORTS FEED
+    // =========================================================================
+    window.publishNewReportOrBulletin = function (e) {
+      e.preventDefault();
+      const type = document.getElementById('rep-pub-type').value;
+      const author = document.getElementById('rep-pub-author').value.trim();
+      const title = document.getElementById('rep-pub-title').value.trim();
+      const body = document.getElementById('rep-pub-body').value.trim();
+      const today = new Date().toISOString().split('T')[0];
+
+      appState.announcements.unshift({
+        id: 'ANN-' + Date.now(),
+        type,
+        author,
+        title,
+        body,
+        date: today,
+        isHighlight: false
+      });
+
+      persistState();
+      e.target.reset();
+      showToast('تم نشر البلاغ / التقرير في السجل الرسمي بنجاح!', 'success');
+    };
+
+    function renderAnnouncementsList() {
+      const listEl = document.getElementById('official-announcements-list');
+      if (!listEl) return;
+
+      listEl.innerHTML = appState.announcements.map(ann => {
+        const cardStyle = ann.isHighlight
+          ? 'bg-gradient-to-l from-royal-900 via-royal-800 to-royal-900 border-2 border-gold-400 live-banner-pulse'
+          : 'bg-royal-950/85 border border-gold-500/20';
+
+        return `
+          <article class="${cardStyle} rounded-2xl p-5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold px-3 py-1 rounded-full ${ann.isHighlight ? 'bg-gold-500 text-royal-950 font-black' : 'bg-gold-500/15 text-gold-300 border border-gold-500/30'}">
+                ${ann.type}
+              </span>
+              <span class="text-xs text-slate-400 font-mono">${ann.date}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-black text-white">${ann.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${ann.body}</p>
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-gold-400 font-bold">
+              <span><i class="fa-solid fa-signature ml-1"></i> ${ann.author}</span>
+              <span class="text-[11px] text-slate-400">إدارة قسم 2/6 — A.R.P.L</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TAB 5: HIERARCHY PYRAMID
+    // =========================================================================
+    function renderHierarchyPyramid() {
+      const container = document.getElementById('hierarchy-pyramid-container');
+      if (!container) return;
+
+      const t1 = appState.members.filter(m => m.tier === 1);
+      const t2 = appState.members.filter(m => m.tier === 2);
+      const t3 = appState.members.filter(m => m.tier === 3);
+      const t4 = appState.members.filter(m => m.tier >= 4);
+
+      container.innerHTML = `
+        <div class="space-y-3">
+          <div class="text-center"><span class="px-3.5 py-1 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/40 text-xs font-black">المستوى الأول • القيادة العليا</span></div>
+          <div class="flex flex-wrap justify-center gap-4">
+            ${t1.map(m => buildMemberCardHtml(m, 'from-gold-500/25 to-royal-900 border-gold-400 shadow-lg shadow-gold-500/15', 'fa-crown text-gold-400')).join('')}
+          </div>
+        </div>
+
+        <div class="flex justify-center"><div class="w-0.5 h-5 bg-gold-500/40"></div></div>
+
+        <div class="space-y-3">
+          <div class="text-center"><span class="px-3.5 py-1 rounded-full bg-royal-800 text-gold-300 border border-gold-500/35 text-xs font-bold">المستوى الثاني • المسؤول الإداري (Responsable)</span></div>
+          <div class="flex flex-wrap justify-center gap-4">
+            ${t2.length ? t2.map(m => buildMemberCardHtml(m, 'from-royal-800 to-royal-950 border-gold-500/50', 'fa-shield-halved text-gold-400')).join('') : '<p class="text-xs text-slate-400">لا يوجد عضو معيّن حالياً</p>'}
+          </div>
+        </div>
+
+        <div class="flex justify-center"><div class="w-0.5 h-5 bg-gold-500/30"></div></div>
+
+        <div class="space-y-3">
+          <div class="text-center"><span class="px-3.5 py-1 rounded-full bg-royal-800 text-slate-200 border border-slate-600 text-xs font-bold">المستوى الثالث • الإشراف الميداني (Lead Modertour)</span></div>
+          <div class="flex flex-wrap justify-center gap-4">
+            ${t3.length ? t3.map(m => buildMemberCardHtml(m, 'from-royal-800/80 to-royal-950 border-gold-500/30', 'fa-user-shield text-gold-300')).join('') : '<p class="text-xs text-slate-400">لا يوجد عضو في هذه الرتبة</p>'}
+          </div>
+        </div>
+
+        <div class="flex justify-center"><div class="w-0.5 h-5 bg-slate-700"></div></div>
+
+        <div class="space-y-3">
+          <div class="text-center"><span class="px-3.5 py-1 rounded-full bg-royal-900 text-slate-300 border border-slate-700 text-xs font-bold">المستوى الرابع • الطاقم الإداري والأعضاء</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${t4.map(m => buildMemberCardHtml(m, 'from-royal-900 to-royal-950 border-slate-700/85', 'fa-user-tie text-gold-400/80')).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildMemberCardHtml(member, cardStyle, iconStyle) {
+      const repBadge = member.reprimands > 0
+        ? `<span class="inline-block mr-1 px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/35 text-[10px] font-bold">توبيخات: ${member.reprimands}</span>`
+        : '';
+
+      return `
+        <div class="bg-gradient-to-b ${cardStyle} border rounded-2xl p-5 min-w-[240px] max-w-sm w-full text-center space-y-2 transition hover:-translate-y-0.5">
+          <div class="w-12 h-12 rounded-2xl bg-royal-950 border border-gold-500/30 flex items-center justify-center mx-auto text-lg">
+            <i class="fa-solid ${iconStyle}"></i>
+          </div>
+          <h4 class="text-lg font-black text-white">${member.name}</h4>
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-gold-500/15 text-gold-300 border border-gold-500/30 text-xs font-bold">${member.rank}</span>
+            ${repBadge}
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed pt-1">${member.role}</p>
+          <p class="text-[11px] text-slate-500 font-mono">تاريخ الانضمام: ${member.joined}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 6: ADD NEW MEMBER DIRECTLY
+    // =========================================================================
+    window.submitQuickNewMember = function (e) {
+      e.preventDefault();
+      const name = document.getElementById('quick-member-name').value.trim();
+      const rank = document.getElementById('quick-member-rank').value;
+      const joined = document.getElementById('quick-member-date').value;
+      const role = document.getElementById('quick-member-role').value.trim() || 'عضو في طاقم إدارة قسم 2/6';
+
+      if (addMemberToHierarchy(name, rank, joined, role)) {
+        e.target.reset();
+        document.getElementById('quick-member-date').value = new Date().toISOString().split('T')[0];
+        switchMainTab('hierarchy');
+      }
+    };
+
+    // =========================================================================
+    // UTILITIES: CLIPBOARD & CUSTOM TOASTS
+    // =========================================================================
+    window.copyElementText = function (elId) {
+      const txt = document.getElementById(elId)?.textContent;
+      if (!txt) return;
+      const temp = document.createElement('input');
+      temp.value = txt;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(`تم نسخ الكود: ${txt}`, 'info');
+    };
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-container');
+      if (!box) return;
+      const themes = {
+        success: 'bg-emerald-950/95 border-emerald-500 text-emerald-100',
+        error: 'bg-red-950/95 border-red-500 text-red-100',
+        info: 'bg-royal-900/95 border-gold-500 text-gold-100'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-red-400',
+        info: 'fa-bell text-gold-400'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto border ${themes[type] || themes.info} rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-bold transition-all duration-300`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${msg}</span>`;
+      box.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
